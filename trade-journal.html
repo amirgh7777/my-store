@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ژورنال پلاس</title>
+<meta name="claude:search" content="ژورنال‌نویسی ترید به فارسی با ثبت معامله، آنالیز، حد سود و ضرر، استراتژی و چک‌لیست. طرح شیشه‌ای آبی و سفید. Trading journal.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0fb;--ink:#12143a;--mute:#646890;--acc:#5557e8;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.95);--field:rgba(255,255,255,.7);--sun:rgba(176,190,255,.5);--up:#0b7d63;--down:#c4354f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1026;--ink:#eef0ff;--mute:#a7abd4;--acc:#a3a6ff;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(104,108,200,.18);--edge:rgba(190,195,255,.2);--field:rgba(30,32,72,.65);--sun:rgba(110,100,230,.25);--up:#57dbb5;--down:#ff8ea0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1026;--ink:#eef0ff;--mute:#a7abd4;--acc:#a3a6ff;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(104,108,200,.18);--edge:rgba(190,195,255,.2);--field:rgba(30,32,72,.65);--sun:rgba(110,100,230,.25);--up:#57dbb5;--down:#ff8ea0}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:15px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 15% 5%,var(--sun),transparent 60%),radial-gradient(ellipse 90% 28% at 50% 104%,rgba(150,135,110,.55),transparent 70%),var(--bg)}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);background-size:44px 44px;opacity:.35}
+.bg svg{position:absolute;bottom:40px;left:0;width:100%;height:45%;opacity:.28}
+main{max-width:980px;margin:auto;padding:18px 16px 115px}
+.g{background:linear-gradient(145deg,var(--glass),transparent 140%),var(--glass);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);border:1px solid var(--edge);border-radius:24px;box-shadow:inset 1px 1px 0 var(--edge),inset -1px -1px 0 var(--edge),0 22px 34px -22px rgba(80,84,180,.55);padding:18px;min-width:0}
+h1{font-size:24px;font-weight:600}h2{font-size:15px;font-weight:600;margin-bottom:8px}
+.big{display:block;font-size:34px;font-weight:300;line-height:1.5}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:14px}
+.duo{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:14px}.wide{margin-top:14px}
+.ring{width:112px;height:112px;border-radius:50%;margin:4px auto;display:grid;place-items:center;background:conic-gradient(var(--sage) calc(var(--p)*1%),var(--field) 0)}.ring b{width:92px;height:92px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:400}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}.cal span{padding:5px 0;border-radius:12px}.cal .w{background:var(--sage);color:#171a14}.cal .l{background:#cf9582;color:#24140f}.cal .t{box-shadow:0 0 0 2px var(--tan)}
+.days{display:flex;gap:8px;height:130px;text-align:center}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px}.days i{display:block;border-radius:6px 6px 2px 2px;margin:0 22%}
+nav{position:fixed;bottom:0;right:0;left:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+nav .g{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:480px;padding:6px;border-radius:30px}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);text-decoration:none;font-size:10.5px}nav a.on{color:var(--ink);font-weight:800}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+nav .add{width:46px;height:46px;border-radius:50%;background:var(--tan);color:#fff;font-size:26px;justify-self:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:16px;padding:6px 16px}
+button.p{background:var(--tan);color:#fff}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:14px;padding:7px 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--sage);flex:none}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}.full{grid-column:1/-1}label{font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--edge)}.row label{display:flex;gap:8px;color:var(--ink);font-size:15px}
+.bar{height:7px;border-radius:99px;background:var(--field);overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;border-radius:99px}
+.up{color:var(--up)}.down{color:var(--down)}small{color:var(--mute)}.n{direction:ltr;unicode-bidi:isolate;display:inline-block}a{color:var(--acc)}
+.alert{margin-top:14px;border:2px solid var(--down)}
+input,select,textarea{min-width:0;font-size:16px}label,.g,.row>*{min-width:0}p,.row span,.row label,h2{overflow-wrap:anywhere}button{min-height:38px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+@media(max-width:600px){main{padding:12px 12px 110px}.g{padding:14px;border-radius:22px}.tools button{flex:1}}
+@media(max-width:340px){form,.duo{grid-template-columns:1fr}}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;display:inline-grid;place-content:center;padding:0;border-radius:8px;border:1.5px solid var(--sage);background:var(--field);box-shadow:inset 0 1px 3px rgba(80,84,180,.2);cursor:pointer}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:checked,input[type=radio]:checked{background:linear-gradient(160deg,#8b93ff,#5b5cf0);border-color:#5b5cf0}
+input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+input[type=radio]:checked::after{width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:none}
+.pick{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}
+.box{border:1px solid var(--edge);border-radius:18px;padding:12px;background:var(--field)}.opts{display:none;flex-wrap:wrap;gap:14px;margin-top:10px}.box:has([name=rfon]:checked) .opts{display:flex}
+.step{display:flex;gap:6px;margin:6px 0;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;margin:3px;padding:2px 12px;border-radius:99px;background:var(--field);border:1px solid var(--edge)}.chip button{border:0;background:none;padding:0 4px;min-height:30px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:40px;height:40px;padding:7px;border-radius:14px;background:var(--acc);stroke:var(--bg);stroke-width:2}
+.bg{background:radial-gradient(circle at 0 38%,var(--sun),transparent 45%),radial-gradient(circle at 100% 62%,rgba(196,160,255,.4),transparent 45%),var(--bg)}.bg::after{display:none}.bg svg{opacity:.09}
+.g{border-radius:28px;box-shadow:inset 0 1px 0 var(--edge),0 18px 36px -22px rgba(80,84,180,.45)}
+h1{font-weight:800}h2{font-weight:800}.big{font-weight:800}
+input[type=checkbox],input[type=radio]{border-radius:50%;width:24px;height:24px}
+button{border-radius:99px}button.p,nav .add,.brand svg{background:linear-gradient(145deg,#6f7bff,#5b4fe8);color:#fff;stroke:#fff;box-shadow:0 10px 20px -8px #5b5cf0}
+.hero{background:linear-gradient(120deg,#4f63e6,#6a5be6 55%,#9a62dc);color:#fff;border-color:rgba(255,255,255,.4)}
+.hero small,.hero .up,.hero .down{color:#fff}.hero svg polyline{stroke:#fff}.hero svg polygon{fill:#fff}
+nav a{border-radius:22px;padding:6px 0}nav a.on{color:var(--acc);background:rgba(123,131,247,.16)}
+.g h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:8px;background:linear-gradient(135deg,#6f9bff,#a77bf0)}
+</style></head><body>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="none"><path d="M18 134V206" stroke="#6470f0" stroke-width="2"/><rect x="9" y="150" width="18" height="40" rx="3" fill="#6470f0"/><path d="M58 114V181" stroke="#6470f0" stroke-width="2"/><rect x="49" y="130" width="18" height="35" rx="3" fill="#6470f0"/><path d="M98 122V182" stroke="#b085f0" stroke-width="2"/><rect x="89" y="138" width="18" height="28" rx="3" fill="#b085f0"/><path d="M138 89V169" stroke="#6470f0" stroke-width="2"/><rect x="129" y="105" width="18" height="48" rx="3" fill="#6470f0"/><path d="M178 96V158" stroke="#b085f0" stroke-width="2"/><rect x="169" y="112" width="18" height="30" rx="3" fill="#b085f0"/><path d="M218 68V142" stroke="#6470f0" stroke-width="2"/><rect x="209" y="84" width="18" height="42" rx="3" fill="#6470f0"/><path d="M258 46V116" stroke="#6470f0" stroke-width="2"/><rect x="249" y="62" width="18" height="38" rx="3" fill="#6470f0"/><path d="M298 58V120" stroke="#b085f0" stroke-width="2"/><rect x="289" y="74" width="18" height="30" rx="3" fill="#b085f0"/><path d="M338 28V106" stroke="#6470f0" stroke-width="2"/><rect x="329" y="44" width="18" height="46" rx="3" fill="#6470f0"/><path d="M378 12V76" stroke="#6470f0" stroke-width="2"/><rect x="369" y="28" width="18" height="32" rx="3" fill="#6470f0"/></svg></div>
+<main id="app"></main>
+<nav><div class="g" id="nav"></div></nav>
+<script>
+const KEY='tj1',$=s=>document.querySelector(s);
+const def={start:1000,moods:['آرام','مطمئن','مضطرب','طمع','ترس','انتقام'],symbols:['XAUUSD','EURUSD','GBPUSD','BTCUSDT'],trades:[],str:[],stop:['دنبال جبران ضرر قبلی هستم','از جا ماندن می‌ترسم (FOMO)','خبر مهم اقتصادی نزدیک است','خسته یا عصبی‌ام'],ok:['هم‌جهت با روند تایم بالاتر','ورود در ناحیه مهم قیمتی','تأیید کندلی گرفته‌ام','ریسک به ریوارد حداقل ۱ به ۲'],tick:{},lim:{}};
+for(const p of 'dwm')def.lim[p]={loss:'',profit:'',lu:'%',pu:'%',lon:false,pon:false};
+let S=structuredClone(def),edit=null,msg='';
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alertBox='ذخیره نشد؛ از بخش «حدها» پشتیبان بگیر.'}};let alertBox='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>`<span class="n">${n<0?'-':''}$${Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2})}</span>`;
+const col=n=>n>0?'up':n<0?'down':'';
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const at=s=>new Date(s+'T12:00');
+const fa=s=>at(s).toLocaleDateString('fa-IR');
+const pm=d=>d.toLocaleDateString('en-US-u-ca-persian',{year:'numeric',month:'numeric'});
+const wk=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-(x.getDay()+1)%7);return iso(x)};
+const same={d:t=>t.date===iso(new Date()),w:t=>wk(at(t.date))===wk(new Date()),m:t=>pm(at(t.date))===pm(new Date())};
+const closed=()=>S.trades.filter(t=>t.res!=='open').sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+const sum=a=>a.reduce((s,t)=>s+t.pnl,0);
+const bal=()=>+S.start+sum(closed());
+const PN={d:'روزانه',w:'هفتگی',m:'ماهانه'};
+function limits(){return Object.keys(PN).map(p=>{const l=S.lim[p],list=closed().filter(same[p]),net=sum(list),base=bal()-net;
+const val=(v,u)=>u==='%'?base*v/100:+v;
+return {p,l,net,count:list.length,L:val(l.loss,l.lu),P:val(l.profit,l.pu)}})}
+function warnings(){return limits().flatMap(x=>[x.l.lon&&x.L>0&&-x.net>=x.L?`به حد ضرر ${PN[x.p]} رسیدی. امروز دیگر معامله نکن.`:null,x.l.pon&&x.P>0&&x.net>=x.P?`به حد سود ${PN[x.p]} رسیدی. سودت را حفظ کن.`:null]).filter(Boolean)}
+const warnHTML=()=>[...warnings(),alertBox].filter(Boolean).map(w=>`<div class="g alert" role="alert">${w}</div>`).join('');
+function bars(full){return limits().map(x=>{const one=(on,max,v,name,c)=>!on||!(max>0)?'':`<div class="row" style="border:0;padding:0"><small>${name}</small><small>${money(v)} از ${money(max)}</small></div><div class="bar"><i style="width:${Math.min(100,v/max*100)}%;background:var(${c})"></i></div>`;
+const b=one(x.l.lon,x.L,Math.max(0,-x.net),'حد ضرر','--down')+one(x.l.pon,x.P,Math.max(0,x.net),'حد سود','--up');
+const set=(k,uk,ok,name)=>`<label>${name}<input type="number" min="0" step="any" data-l="${x.p}.${k}" value="${esc(x.l[k])}"></label><label>واحد<select data-l="${x.p}.${uk}"><option value="%"${x.l[uk]==='%'?' selected':''}>درصد</option><option value="$"${x.l[uk]==='$'?' selected':''}>دلار</option></select></label><label class="full"><input type="checkbox" data-l="${x.p}.${ok}" ${x.l[ok]?'checked':''}> ${name} روشن باشد</label>`;
+return `<div class="g"><h2>${PN[x.p]}</h2><p><b class="${col(x.net)}">${money(x.net)}</b> <small>از ${x.count} معامله</small></p>${b||'<small>حدی روشن نیست.</small>'}${full?`<form onsubmit="return false">${set('loss','lu','lon','حد ضرر')}${set('profit','pu','pon','حد سود')}</form>`:''}</div>`}).join('')}
+function curve(){let e=+S.start;const v=[e,...closed().map(t=>e+=t.pnl)];if(v.length<2)return '<small>بعد از ثبت اولین معامله بسته‌شده، نمودار رشد حساب اینجا می‌آید.</small>';
+const lo=Math.min(...v),r=Math.max(...v)-lo||1,pts=v.map((y,i)=>`${i/(v.length-1)*600},${150-(y-lo)/r*140}`).join(' ');
+return `<svg viewBox="0 0 600 160" width="100%" direction="ltr" role="img" aria-label="نمودار رشد حساب"><polygon points="0,160 ${pts} 600,160" fill="var(--acc)" opacity=".15"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/></svg>`}
+const opt=(arr,v)=>arr.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+const score=()=>({ok:S.ok.filter(x=>S.tick['ok'+x]).length,stop:S.stop.filter(x=>S.tick['stop'+x]).length});
+const RF={be:'استاپ روی ورود',save:'سیو به اندازه ریسک'};
+const stepRow=x=>`<div class="step"><input name="tpR" type="number" step="any" min="0" placeholder="ریوارد (R)" aria-label="ریوارد" value="${esc(x.r)}"><input name="tpP" type="number" step="any" min="0" max="100" placeholder="درصد بسته‌شده" aria-label="درصد" value="${esc(x.p)}"><button type="button" data-step="del" aria-label="حذف پله">×</button></div>`;
+const extra=t=>`<div class="full box"><b>سیو سود پله‌ای</b><div id="steps">${(t.tps||[]).map(stepRow).join('')}</div><button type="button" data-step="add">+ پله تازه</button> <small>مثلاً ریوارد ۲، درصد ۳۰. اگر مبلغ سود خالی بماند، از روی پله‌ها حساب می‌شود.</small></div>
+<div class="full box"><label class="pick"><input type="checkbox" name="rfon"${t.rf?' checked':''}> <b>ریسک‌فری کردم</b></label><div class="opts">${Object.entries(RF).map(([k,v])=>`<label class="pick"><input type="radio" name="rf" value="${k}"${(t.rf||'be')===k?' checked':''}> ${v}</label>`).join('')}</div></div>`;
+addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;if(b.dataset.step==='add')$('#steps').insertAdjacentHTML('beforeend',stepRow({r:'',p:''}));else b.parentElement.remove()});
+function form(){const t=S.trades.find(x=>x.id===edit)||{date:iso(new Date()),side:'خرید',ru:'%',res:'open'},f=(n,l,type='text',x='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(t[n])}" ${x}></label>`,sel=(n,l,a)=>`<label>${l}<select name="${n}">${opt(t[n]&&!a.includes(t[n])?[...a,t[n]]:a,t[n])}</select></label>`,c=score();
+return `<div class="g" style="margin-top:14px"><h2>${edit?'ویرایش معامله':'ثبت معامله'}</h2>${!edit?`<p><small>چک‌لیست: ${c.ok} از ${S.ok.length} تأیید، ${c.stop} مورد بازدارنده</small> ${c.stop?'<b class="down">وارد نشو</b>':''}</p>`:''}<form id="tf">
+${f('symbol','نماد','text','required list="syms" placeholder="XAUUSD"')}<datalist id="syms">${opt(S.symbols)}</datalist>${f('date','تاریخ','date','required')}${sel('side','جهت',['خرید','فروش'])}${sel('strategy','استراتژی',['',...S.str.map(s=>s.name)])}
+${f('risk','ریسک','number','step="any" min="0" required')}<label>واحد ریسک<select name="ru"><option value="%"${t.ru==='%'?' selected':''}>درصد</option><option value="$"${t.ru==='$'?' selected':''}>دلار</option></select></label>
+<label>نتیجه<select name="res">${[['open','باز'],['win','سود'],['loss','ضرر'],['be','سربه‌سر']].map(o=>`<option value="${o[0]}"${t.res===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label>
+<label>مبلغ سود یا ضرر ($)<input name="amt" type="number" step="any" min="0" value="${t.pnl?Math.abs(t.pnl):''}" placeholder="ضرر خالی = کل ریسک"></label>
+${f('entry','قیمت ورود (اختیاری)','number','step="any"')}${f('sl','حد ضرر (اختیاری)','number','step="any"')}${f('tp','حد سود (اختیاری)','number','step="any"')}${sel('mood','حس هنگام ورود',['',...S.moods])}${extra(t)}<a class="full" href="#limits">ویرایش لیست احساس‌ها و نمادها</a>
+<label class="full">لینک عکس چارت (اختیاری)<input name="link" type="url" dir="ltr" value="${esc(t.link)}" placeholder="https://www.tradingview.com/x/..."></label>
+<label class="full">یادداشت<textarea name="note" rows="2">${esc(t.note)}</textarea></label>
+<div class="full"><button class="p">ذخیره معامله</button> ${edit?'<button type="button" data-a="cancel">انصراف</button>':''} <b class="down" role="alert">${msg}</b></div></form></div>`}
+function card(t){return `<div class="g"><div class="row"><b>${esc(t.symbol)} <small>${esc(t.side)}، ${fa(t.date)}</small></b><b class="${col(t.pnl)}">${t.res==='open'?'باز':money(t.pnl)}</b></div><p><small>ریسک ${money(t.riskUsd)}${t.strategy?'، '+esc(t.strategy):''}${t.mood?'، '+esc(t.mood):''}</small></p>${t.entry||t.sl||t.tp?`<p><small>ورود ${esc(t.entry||'—')}، حد ضرر ${esc(t.sl||'—')}، حد سود ${esc(t.tp||'—')}</small></p>`:''}<p>${esc(t.note)}</p>${t.rf?`<p><span class="chip">ریسک‌فری: ${RF[t.rf]||''}</span></p>`:''}${(t.tps||[]).map(x=>`<span class="chip">ریوارد ${esc(x.r)}: ${esc(x.p)}٪ بسته شد</span>`).join('')}${/^https?:\/\//i.test(t.link)?`<p><a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">دیدن چارت</a></p>`:''}<button data-a="edit" data-i="${t.id}">ویرایش</button> <button data-a="del" data-i="${t.id}">حذف</button></div>`}
+const list=(k,title,hint)=>`<div class="g"><h2>${title}</h2><small>${hint}</small>${S[k].map((x,i)=>`<div class="row"><label><input type="checkbox" data-c="${k}" data-i="${i}" ${S.tick[k+x]?'checked':''}> ${esc(x)}</label><button data-a="rm" data-k="${k}" data-i="${i}" aria-label="حذف">×</button></div>`).join('')}<form data-add="${k}" style="margin-top:10px"><input name="v" required placeholder="مورد تازه"><button class="p">افزودن</button></form></div>`;
+const COLS=[['date','تاریخ',/تاریخ|date|time|زمان/],['symbol','نماد',/نماد|symbol|pair|ارز|instrument/],['side','جهت',/جهت|side|type|direction|نوع/],['risk','ریسک',/^(ریسک|risk)$/],['ru','واحد ریسک',/واحد|unit/],['res','نتیجه',/نتیجه|result|outcome/],['pnl','سود و زیان ($)',/سود و زیان|p&l|pnl|profit|مبلغ|سود\/ضرر/],['strategy','استراتژی',/استراتژی|strategy|setup/],['entry','قیمت ورود',/ورود|entry|open price/],['sl','حد ضرر',/حد ?ضرر|^sl$|stop/],['tp','حد سود',/حد ?سود|^tp$|take/],['mood','احساس',/احساس|حس|mood|emotion/],['link','لینک چارت',/لینک|link|url|chart|چارت/],['tps','سیو پله‌ای',/پله|partial/],['rf','ریسک فری',/ریسک.?فری|risk.?free/],['note','یادداشت',/یادداشت|توضیح|note|comment/]];
+const RES={open:'باز',win:'سود',loss:'ضرر',be:'سربه‌سر'};
+const lib=()=>window.ExcelJS?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';x.onload=ok;x.onerror=()=>{x.remove();no(Error('کتابخانه اکسل بارگیری نشد؛ اینترنت را بررسی کن.'))};document.head.append(x)});
+const en=v=>String(v).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+const cell=v=>v==null?'':v instanceof Date?v:typeof v==='object'?cell(v.hyperlink||v.result||(v.richText&&v.richText.map(t=>t.text).join(''))||v.text):v;
+const num=v=>{let x=en(v).replace(/[$,٬%\s]/g,'').replace('−','-').replace('٫','.');if(/^\(.*\)$/.test(x))x='-'+x.slice(1,-1);if(x.endsWith('-'))x='-'+x.slice(0,-1);return x===''||isNaN(x)?null:+x};
+function toDate(v){if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v==='number'&&v>20000)return new Date((v-25569)*864e5).toISOString().slice(0,10);
+const m=en(v).match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(!m)return null;const[,y,mo,d]=m.map(Number);if(mo<1||mo>12||d<1||d>31)return null;
+if(y>1700)return iso(new Date(y,mo-1,d,12));
+const x=new Date(y+621,2,21,12);x.setDate(x.getDate()+(mo<7?(mo-1)*31:186+(mo-7)*30)+d-1);
+for(const k of [0,-1,1,-2,2]){const z=new Date(x);z.setDate(z.getDate()+k);const q=Object.fromEntries(new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(z).map(p=>[p.type,parseInt(p.value)]));if(q.year===y&&q.month===mo&&q.day===d)return iso(z)}return null}
+async function importXlsx(file){await lib();const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+const ws=wb.worksheets[0],map={};ws.getRow(1).eachCell((c,n)=>{const h=en(cell(c.value)).toLowerCase(),col=COLS.find(x=>!(x[0] in map)&&(h===x[1]||x[2].test(h)));if(col)map[col[0]]=n});
+if(!map.date||!map.symbol)throw Error('در سطر اول ستون «تاریخ» و «نماد» پیدا نشد.');
+const sig=t=>[t.date,t.symbol,t.side,t.pnl,t.entry,t.note].join('|'),have=new Set(S.trades.map(sig));let add=0,dup=0,bad=0,base=Date.now();
+ws.eachRow((row,i)=>{if(i===1)return;const raw=k=>map[k]?cell(row.getCell(map[k]).value):'',txt=k=>en(raw(k));
+const date=toDate(raw('date')),symbol=txt('symbol').toUpperCase();if(!date||!symbol){bad++;return}
+const r=txt('res').toLowerCase();let pnl=num(raw('pnl'));
+let res=/loss|lose|ضرر|باخت/.test(r)?'loss':/win|برد|^سود|tp/.test(r)?'win':/سربه|سر به|^be$|break/.test(r)?'be':/open|باز/.test(r)?'open':pnl==null?'open':pnl>0?'win':pnl<0?'loss':'be';
+const risk=Math.abs(num(raw('risk'))??0),ru=/%|درصد/.test(txt('ru')+txt('risk'))?'%':'$',riskUsd=ru==='$'?risk:bal()*risk/100;
+if(pnl==null&&res==='loss'&&riskUsd)pnl=riskUsd;
+if(pnl==null&&(res==='win'||res==='loss')){bad++;return}
+pnl=res==='win'?Math.abs(pnl):res==='loss'?-Math.abs(pnl):0;
+const t={id:base+i,date,symbol,side:/sell|short|فروش/i.test(txt('side'))?'فروش':'خرید',risk:String(risk),ru,riskUsd,res,pnl,strategy:txt('strategy'),entry:txt('entry'),sl:txt('sl'),tp:txt('tp'),mood:txt('mood'),link:String(raw('link')).trim(),note:String(raw('note')),tps:[...txt('tps').matchAll(/([\d.]+)\s*R\s*:\s*([\d.]+)/gi)].map(x=>({r:x[1],p:x[2]})),rf:/ورود|entry|^be$/i.test(txt('rf'))?'be':/ریسک|سیو|save/i.test(txt('rf'))?'save':''};
+if(have.has(sig(t))){dup++;return}S.trades.push(t);add++});
+save();return `${add} معامله اضافه شد، ${dup} تکراری و ${bad} سطر ناقص رد شد.`}
+async function exportXlsx(){await lib();const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('ژورنال',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
+ws.columns=COLS.map(c=>({header:c[1],key:c[0],width:c[0]==='note'||c[0]==='link'?36:16}));ws.getRow(1).font={bold:true};
+for(const t of [...S.trades].sort((a,b)=>a.date.localeCompare(b.date))){const n=v=>v===''||v==null?'':isNaN(v)?v:+v;ws.addRow({...t,tps:(t.tps||[]).map(x=>x.r+'R:'+x.p+'%').join('; '),rf:RF[t.rf]||'',res:RES[t.res],risk:n(t.risk),entry:n(t.entry),sl:n(t.sl),tp:n(t.tp)})}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='trade-journal.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+const tools=()=>`<div class="tools"><button class="p" data-x="in">ورود از اکسل</button><button data-x="out">خروجی اکسل</button><input type="file" id="xl" accept=".xlsx" hidden><b role="status">${xmsg}</b></div>`;
+let xmsg='';
+addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x==='in')$('#xl').click();if(x==='out')try{await exportXlsx()}catch(err){xmsg=esc(err.message);draw()}});
+addEventListener('change',async e=>{if(e.target.id!=='xl'||!e.target.files[0])return;try{xmsg=await importXlsx(e.target.files[0])}catch(err){xmsg=esc(err.message||'فایل خوانده نشد.')}draw()});
+let by='strategy';
+const BY={strategy:'استراتژی',symbol:'نماد',mood:'احساس',check:'چک‌لیست',side:'جهت',rf:'ریسک‌فری'};
+function dash(){const c=closed(),w=c.filter(t=>t.pnl>0),gw=sum(w),gl=-sum(c.filter(t=>t.pnl<0)),now=new Date();now.setHours(12,0,0,0);
+const rate=c.length?Math.round(w.length/c.length*100):0,week=sum(c.filter(same.w)),base=bal()-week;let e=+S.start,peak=e,dd=0;for(const t of c){e+=t.pnl;peak=Math.max(peak,e);if(peak>0)dd=Math.max(dd,(peak-e)/peak*100)}
+const day=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return d},net=d=>{const a=c.filter(t=>t.date===iso(d));return a.length?sum(a):null};
+const seven=[-6,-5,-4,-3,-2,-1,0].map(day),vals=seven.map(d=>net(d)||0),max=Math.max(1,...vals.map(Math.abs));
+const m={};for(const t of c){const k=(by==='rf'?RF[t.rf]:t[by])||'ثبت نشده';(m[k]??=[]).push(t)}
+const rows=Object.entries(m).sort((x,y)=>sum(y[1])-sum(x[1])),top=Math.max(1,...rows.map(r=>Math.abs(sum(r[1]))));
+const on=limits().some(x=>x.l.lon&&x.L>0||x.l.pon&&x.P>0);
+return `<div class="brand"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 2v17M4.5 8h5v8h-5zM14.5 5h5v9h-5z"/></svg><h1>ژورنال پلاس</h1></div>${warnHTML()}${tools()}
+<div class="g wide hero"><h2>موجودی حساب</h2><b class="big">${money(bal())}</b><p><b class="${col(week)}"><span class="n">${week>0?'+':''}${base>0?(week/base*100).toFixed(1):0}%</span></b> <small>این هفته</small></p>${curve()}</div>
+<div class="duo"><div class="g"><h2>نرخ برد</h2><div class="ring" style="--p:${rate}"><b>${c.length?rate+'٪':'—'}</b></div><small>${w.length} برد از ${c.length}</small></div>
+<div class="g"><h2>عملکرد</h2>${[['فاکتور سود',gl?(gw/gl).toFixed(2):'—'],['میانگین هر معامله',c.length?money(sum(c)/c.length):'—'],['بیشترین افت',dd.toFixed(1)+'٪']].map(x=>`<p><small>${x[0]}</small><br><b>${x[1]}</b></p>`).join('')}</div></div>
+<div class="grid"><div class="g"><h2>سود و زیان ۷ روز اخیر</h2><div class="days">${seven.map((d,i)=>`<div title="$${vals[i].toFixed(2)}"><i style="height:${Math.max(3,Math.abs(vals[i])/max*90)}px;background:${vals[i]<0?'#f08c9c':'var(--sage)'}"></i>${d.toLocaleDateString('fa-IR',{weekday:'narrow'})}</div>`).join('')}</div></div>
+<div class="g"><h2>تحلیل عملکرد</h2><select data-by aria-label="دسته‌بندی">${Object.entries(BY).map(([k,v])=>`<option value="${k}"${k===by?' selected':''}>بر اساس ${v}</option>`).join('')}</select>${rows.map(([k,a])=>`<div class="row" style="border:0;padding-bottom:0"><span>${esc(k)}</span><b class="${col(sum(a))}">${money(sum(a))}</b></div><div class="bar"><i style="width:${Math.abs(sum(a))/top*100}%;background:${sum(a)<0?'#f08c9c':'var(--sage)'}"></i></div>`).join('')||'<p><small>بعد از ثبت معامله پر می‌شود.</small></p>'}</div></div>
+${on?`<div class="grid">${bars()}</div>`:`<div class="g wide"><a href="#limits">حد سود و ضرر را تنظیم کن</a></div>`}`}
+addEventListener('change',e=>{if('by'in e.target.dataset){by=e.target.value;draw()}});
+let sedit=null;
+const SF=[['name', 'نام استراتژی'], ['tf', 'تایم\u200cفریم\u200cها'], ['market', 'بازار و نماد'], ['session', 'سشن معاملاتی'], ['rr', 'ریوارد هدف'], ['maxrisk', 'ریسک هر معامله']],SA=[['rules', 'شرایط ستاپ و ورود'], ['sl', 'محل حد ضرر'], ['exit', 'خروج و سیو سود پله\u200cای'], ['rf', 'قانون ریسک\u200cفری'], ['avoid', 'چه زمانی وارد نشوم'], ['notes', 'نکته\u200cها']];
+function strat(){const s=S.str[sedit]||{};return `<div class="g"><h2>${S.str[sedit]?'ویرایش استراتژی':'استراتژی تازه'}</h2><form data-add="str">${SF.map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(s[k])}"${k==='name'?' required':''}></label>`).join('')}${SA.map(([k,l])=>`<label class="full">${l}<textarea name="${k}" rows="2">${esc(s[k])}</textarea></label>`).join('')}<label class="full">لینک عکس نمونه ستاپ<input name="link" type="url" dir="ltr" value="${esc(s.link)}"></label><button class="p">ذخیره استراتژی</button></form></div><div class="grid">${S.str.map((x,i)=>{const a=closed().filter(t=>t.strategy===x.name);return `<div class="g"><h2>${esc(x.name)}</h2><p><small>${a.length} معامله، برد ${a.length?Math.round(a.filter(t=>t.pnl>0).length/a.length*100):0}٪</small> <b class="${col(sum(a))}">${money(sum(a))}</b></p>${[...SF.slice(1),...SA].filter(([k])=>x[k]).map(([k,l])=>`<p style="white-space:pre-wrap"><small>${l}:</small> ${esc(x[k])}</p>`).join('')}${/^https?:/i.test(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">دیدن نمونه</a></p>`:''}<button data-es="${i}">ویرایش</button> <button data-a="rm" data-k="str" data-i="${i}">حذف</button></div>`}).join('')}</div>`}
+addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(b){sedit=+b.dataset.es;draw();scrollTo(0,0)}else if(e.target.closest('[data-k=str][data-sure]'))sedit=null});
+const chips=(k,title)=>`<div class="g"><h2>${title}</h2>${S[k].map((x,i)=>`<span class="chip">${esc(x)}<button data-a="rm" data-k="${k}" data-i="${i}" aria-label="حذف">×</button></span>`).join('')}<form data-add="${k}" style="margin-top:10px"><input name="v" required placeholder="مورد تازه"><button class="p">افزودن</button></form></div>`;
+const V={
+home:['داشبورد',dash],
+trades:['معاملات',()=>warnHTML()+tools()+`<div class="grid">${[...S.trades].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(card).join('')||'<div class="g">هنوز معامله‌ای نداری. اولین معامله را با دکمه + ثبت کن.</div>'}</div>`],
+new:['ثبت معامله',()=>warnHTML()+form()],
+limits:['تنظیمات',()=>`<h1>حد سود و ضرر</h1>${warnHTML()}<div class="grid">${bars(true)}</div><div class="grid">${chips('moods','احساس‌های هنگام ورود')}${chips('symbols','نمادها')}</div><div class="g" style="margin-top:14px"><h2>حساب و پشتیبان</h2><label>سرمایه اولیه ($)<input type="number" min="0" step="any" data-start value="${esc(S.start)}"></label><p><small>اطلاعات فقط در مرورگر همین دستگاه می‌ماند. برای انتقال یا نگه‌داری، متن پشتیبان را کپی کن.</small></p><textarea id="bk" rows="3" dir="ltr"></textarea><button data-a="exp">ساخت پشتیبان</button> <button data-a="imp">بازیابی از متن</button> <b>${msg}</b></div>`],
+str:['استراتژی',strat],
+check:['چک‌لیست',()=>{const c=score();return `<div class="g${c.stop?' alert':''}"><h2>${c.stop?'وارد نشو':S.ok.length&&c.ok===S.ok.length?'تأییدها کامل است':'قبل از ورود بررسی کن'}</h2><small>${c.ok} از ${S.ok.length} تأیید</small> <button data-a="clear">پاک کردن تیک‌ها</button></div><div class="grid">${list('stop','بازدارنده‌ها','اگر حتی یکی درست است، معامله نکن.')}${list('ok','تأییدها','برای ورود، همه باید برقرار باشند.')}</div>`}]};
+const page=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
+function draw(){const p=page();$('#app').innerHTML=V[p][1]();const I={home:'M4 11l8-7 8 7v9h-5v-6h-6v6H4z',trades:'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0',str:'M5 21V4h12l-3 4 3 4H5',check:'M4 12l5 5L20 6',limits:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'};
+const link=k=>`<a href="#${k}" class="${k===p?'on':''}"><svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>${V[k][0]}</a>`;
+$('#nav').innerHTML=link('home')+link('trades')+'<a class="add" href="#new" data-new aria-label="معامله تازه">+</a>'+link('str')+link('check')+link('limits')}
+const go=h=>{history.replaceState(null,'','#'+h);draw();scrollTo(0,0)};
+addEventListener('click',e=>{if(e.target.closest('[data-new]')){e.preventDefault();edit=null;msg='';go('new')}});
+addEventListener('hashchange',()=>{msg='';xmsg='';edit=null;sedit=null;draw();scrollTo(0,0)});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));msg='';
+if(f.id==='tf'){const old=S.trades.find(x=>x.id===edit);const riskUsd=d.ru==='$'?+d.risk:(old&&old.ru==='%'&&old.risk===d.risk?old.riskUsd:bal()*d.risk/100);
+const F=new FormData(f),P=F.getAll('tpP'),tps=F.getAll('tpR').map((r,i)=>({r,p:P[i]})).filter(x=>x.r&&x.p);delete d.tpR;delete d.tpP;d.rf=d.rfon?d.rf:'';delete d.rfon;d.tps=tps;
+if(tps.reduce((a,x)=>a+ +x.p,0)>100){f.querySelector('[role=alert]').textContent='جمع درصد پله‌ها از ۱۰۰ بیشتر است.';return}
+if(d.res==='win'&&d.amt===''&&tps.length)d.amt=String(tps.reduce((a,x)=>a+riskUsd*x.r*x.p/100,0));
+if(d.res==='win'&&d.amt===''){msg='برای معامله سودده، مبلغ سود را وارد کن.';f.querySelector('[role=alert]').textContent=msg;return}
+const amt=d.amt===''?riskUsd:+d.amt,c=score();
+const t={...d,symbol:d.symbol.trim().toUpperCase(),id:old?old.id:Date.now(),riskUsd,pnl:d.res==='win'?amt:d.res==='loss'?-amt:0,check:old?old.check:c.stop?'با مورد بازدارنده':c.ok===S.ok.length?'تأیید کامل':'تأیید ناقص'};delete t.amt;
+if(old)S.trades[S.trades.indexOf(old)]=t;else{S.trades.push(t);S.tick={}}edit=null;save();go('trades');return}
+else if(f.dataset.add==='str'){const o=S.str[sedit];if(o){S.trades.forEach(t=>{if(t.strategy===o.name)t.strategy=d.name});S.str[sedit]=d}else S.str.push(d);sedit=null}
+else if(f.dataset.add)S[f.dataset.add].push(d.v);
+save();draw()});
+addEventListener('change',e=>{const x=e.target,d=x.dataset;if(d.l){const[p,k]=d.l.split('.');S.lim[p][k]=x.type==='checkbox'?x.checked:x.value}else if(d.c)S.tick[d.c+S[d.c][d.i]]=x.checked;else if('start'in d)S.start=+x.value||0;else return;save();draw()});
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i,k}=b.dataset;
+if((a==='del'||a==='rm')&&!b.dataset.sure){b.dataset.sure=1;b.textContent='مطمئنی؟';return}
+if(a==='del')S.trades=S.trades.filter(t=>t.id!=i);
+if(a==='rm')S[k].splice(i,1);
+if(a==='clear')S.tick={};
+if(a==='cancel'){edit=null;go('trades');return}
+if(a==='edit'){edit=+i;go('new');return}
+if(a==='exp'){const x=$('#bk');x.value=JSON.stringify(S);x.select();navigator.clipboard?.writeText(x.value).catch(()=>{});return}
+if(a==='imp'){try{const n=JSON.parse($('#bk').value);if(!Array.isArray(n.trades))throw 0;n.trades.forEach(t=>{t.id=+t.id;t.pnl=+t.pnl||0;t.riskUsd=+t.riskUsd||0});S={...structuredClone(def),...n};msg='بازیابی شد.'}catch(err){msg='متن پشتیبان معتبر نیست.'}}
+save();draw()});
+draw();
+</script></body></html>
