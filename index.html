@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ژورنال پلاس</title>
+<meta name="claude:search" content="ژورنال‌نویسی ترید به فارسی با ثبت معامله، آنالیز، حد سود و ضرر، استراتژی و چک‌لیست. طرح شیشه‌ای آبی و سفید. Trading journal.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0fb;--ink:#12143a;--mute:#646890;--acc:#5557e8;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.95);--field:rgba(255,255,255,.7);--sun:rgba(176,190,255,.5);--up:#0b7d63;--down:#c4354f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1026;--ink:#eef0ff;--mute:#a7abd4;--acc:#a3a6ff;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(104,108,200,.18);--edge:rgba(190,195,255,.2);--field:rgba(30,32,72,.65);--sun:rgba(110,100,230,.25);--up:#57dbb5;--down:#ff8ea0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1026;--ink:#eef0ff;--mute:#a7abd4;--acc:#a3a6ff;--sage:#7b83f7;--tan:#5b5cf0;--glass:rgba(104,108,200,.18);--edge:rgba(190,195,255,.2);--field:rgba(30,32,72,.65);--sun:rgba(110,100,230,.25);--up:#57dbb5;--down:#ff8ea0}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:15px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 15% 5%,var(--sun),transparent 60%),radial-gradient(ellipse 90% 28% at 50% 104%,rgba(150,135,110,.55),transparent 70%),var(--bg)}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);background-size:44px 44px;opacity:.35}
+.bg svg{position:absolute;bottom:40px;left:0;width:100%;height:45%;opacity:.28}
+main{max-width:980px;margin:auto;padding:18px 16px 115px}
+.g{background:linear-gradient(145deg,var(--glass),transparent 140%),var(--glass);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);border:1px solid var(--edge);border-radius:24px;box-shadow:inset 1px 1px 0 var(--edge),inset -1px -1px 0 var(--edge),0 22px 34px -22px rgba(80,84,180,.55);padding:18px;min-width:0}
+h1{font-size:24px;font-weight:600}h2{font-size:15px;font-weight:600;margin-bottom:8px}
+.big{display:block;font-size:34px;font-weight:300;line-height:1.5}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:14px}
+.duo{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:14px}.wide{margin-top:14px}
+.ring{width:112px;height:112px;border-radius:50%;margin:4px auto;display:grid;place-items:center;background:conic-gradient(var(--sage) calc(var(--p)*1%),var(--field) 0)}.ring b{width:92px;height:92px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:400}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}.cal span{padding:5px 0;border-radius:12px}.cal .w{background:var(--sage);color:#171a14}.cal .l{background:#cf9582;color:#24140f}.cal .t{box-shadow:0 0 0 2px var(--tan)}
+.days{display:flex;gap:8px;height:130px;text-align:center}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px}.days i{display:block;border-radius:6px 6px 2px 2px;margin:0 22%}
+nav{position:fixed;bottom:0;right:0;left:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+nav .g{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:480px;padding:6px;border-radius:30px}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);text-decoration:none;font-size:10.5px}nav a.on{color:var(--ink);font-weight:800}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+nav .add{width:46px;height:46px;border-radius:50%;background:var(--tan);color:#fff;font-size:26px;justify-self:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:16px;padding:6px 16px}
+button.p{background:var(--tan);color:#fff}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:14px;padding:7px 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--sage);flex:none}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}.full{grid-column:1/-1}label{font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--edge)}.row label{display:flex;gap:8px;color:var(--ink);font-size:15px}
+.bar{height:7px;border-radius:99px;background:var(--field);overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;border-radius:99px}
+.up{color:var(--up)}.down{color:var(--down)}small{color:var(--mute)}.n{direction:ltr;unicode-bidi:isolate;display:inline-block}a{color:var(--acc)}
+.alert{margin-top:14px;border:2px solid var(--down)}
+input,select,textarea{min-width:0;font-size:16px}label,.g,.row>*{min-width:0}p,.row span,.row label,h2{overflow-wrap:anywhere}button{min-height:38px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+@media(max-width:600px){main{padding:12px 12px 110px}.g{padding:14px;border-radius:22px}.tools button{flex:1}}
+@media(max-width:340px){form,.duo{grid-template-columns:1fr}}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;display:inline-grid;place-content:center;padding:0;border-radius:8px;border:1.5px solid var(--sage);background:var(--field);box-shadow:inset 0 1px 3px rgba(80,84,180,.2);cursor:pointer}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:checked,input[type=radio]:checked{background:linear-gradient(160deg,#8b93ff,#5b5cf0);border-color:#5b5cf0}
+input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+input[type=radio]:checked::after{width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:none}
+.pick{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}
+.box{border:1px solid var(--edge);border-radius:18px;padding:12px;background:var(--field)}.opts{display:none;flex-wrap:wrap;gap:14px;margin-top:10px}.box:has([name=rfon]:checked) .opts{display:flex}
+.step{display:flex;gap:6px;margin:6px 0;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;margin:3px;padding:2px 12px;border-radius:99px;background:var(--field);border:1px solid var(--edge)}.chip button{border:0;background:none;padding:0 4px;min-height:30px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:40px;height:40px;padding:7px;border-radius:14px;background:var(--acc);stroke:var(--bg);stroke-width:2}
+.bg{background:radial-gradient(circle at 0 38%,var(--sun),transparent 45%),radial-gradient(circle at 100% 62%,rgba(196,160,255,.4),transparent 45%),var(--bg)}.bg::after{display:none}.bg svg{opacity:.09}
+.g{border-radius:28px;box-shadow:inset 0 1px 0 var(--edge),0 18px 36px -22px rgba(80,84,180,.45)}
+h1{font-weight:800}h2{font-weight:800}.big{font-weight:800}
+input[type=checkbox],input[type=radio]{border-radius:50%;width:24px;height:24px}
+button{border-radius:99px}button.p,nav .add,.brand svg{background:linear-gradient(145deg,#6f7bff,#5b4fe8);color:#fff;stroke:#fff;box-shadow:0 10px 20px -8px #5b5cf0}
+.hero{background:linear-gradient(120deg,#4f63e6,#6a5be6 55%,#9a62dc);color:#fff;border-color:rgba(255,255,255,.4)}
+.hero small,.hero .up,.hero .down{color:#fff}.hero svg polyline{stroke:#fff}.hero svg polygon{fill:#fff}
+nav a{border-radius:22px;padding:6px 0}nav a.on{color:var(--acc);background:rgba(123,131,247,.16)}
+.g h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:8px;background:linear-gradient(135deg,#6f9bff,#a77bf0)}
+nav .g{grid-template-columns:repeat(5,1fr)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.acts{display:flex;gap:8px}
+.icon{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge);color:var(--ink)}.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d1c;--ink:#eceeff;--mute:#989dc6;--acc:#a5abff;--glass:rgba(36,40,76,.55);--edge:rgba(160,168,255,.13);--field:rgba(12,14,34,.7);--sun:rgba(91,92,240,.2);--up:#4fd8b0;--down:#ff8499}
+:root[data-theme=dark] .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -24px #000}
+:root[data-theme=dark] .hero{background:linear-gradient(120deg,#2c378f,#43339c 55%,#643a93);border-color:rgba(190,180,255,.25)}
+:root[data-theme=dark] .ring b{background:#171a34}:root[data-theme=dark] option{background:#171a34;color:#eceeff}
+:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] textarea{border-color:rgba(160,168,255,.18)}
+:root[data-theme=dark] .bg svg{opacity:.07}
+#tf{grid-template-columns:repeat(2,minmax(0,1fr))}#tf label:not(.chip,.pick,.seg label){display:flex;flex-direction:column}
+#tf input:not([type=checkbox],[type=radio]),#tf select{height:46px;-webkit-appearance:none;appearance:none}
+#tf select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:14px 20px,19px 20px;background-size:5px 5px;background-repeat:no-repeat;padding-left:30px}
+details{min-width:0}summary{cursor:pointer}.cols{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.seg{display:grid;grid-template-columns:90px repeat(3,1fr);gap:6px;align-items:center;margin-top:8px}.seg label{position:relative;text-align:center}.seg input{position:absolute;opacity:0;inset:0;width:100%!important;height:100%!important}.seg span{display:block;border-radius:12px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:6px 0}.seg input:checked+span{background:var(--tan);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--acc)}
+.trash{width:36px;height:36px;min-height:36px;padding:0;flex:none;display:inline-grid;place-items:center;border:0;background:none;color:var(--down)}.trash svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+dialog{margin:auto;border:1px solid var(--edge);border-radius:24px;background:var(--bg);color:var(--ink);padding:20px;text-align:center}dialog::backdrop{background:rgba(5,6,20,.5)}
+.flt{margin-top:12px}.flt>summary{list-style:none;width:max-content;margin-inline-start:auto;display:flex;gap:6px;align-items:center;padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--edge)}.flt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cashbtn{float:left;margin-top:-40px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:13px}
+summary h2{display:inline;margin:0}details.g[open]>summary{margin-bottom:10px}.grid{align-items:start}
+</style></head><body>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="none"><path d="M18 134V206" stroke="#6470f0" stroke-width="2"/><rect x="9" y="150" width="18" height="40" rx="3" fill="#6470f0"/><path d="M58 114V181" stroke="#6470f0" stroke-width="2"/><rect x="49" y="130" width="18" height="35" rx="3" fill="#6470f0"/><path d="M98 122V182" stroke="#b085f0" stroke-width="2"/><rect x="89" y="138" width="18" height="28" rx="3" fill="#b085f0"/><path d="M138 89V169" stroke="#6470f0" stroke-width="2"/><rect x="129" y="105" width="18" height="48" rx="3" fill="#6470f0"/><path d="M178 96V158" stroke="#b085f0" stroke-width="2"/><rect x="169" y="112" width="18" height="30" rx="3" fill="#b085f0"/><path d="M218 68V142" stroke="#6470f0" stroke-width="2"/><rect x="209" y="84" width="18" height="42" rx="3" fill="#6470f0"/><path d="M258 46V116" stroke="#6470f0" stroke-width="2"/><rect x="249" y="62" width="18" height="38" rx="3" fill="#6470f0"/><path d="M298 58V120" stroke="#b085f0" stroke-width="2"/><rect x="289" y="74" width="18" height="30" rx="3" fill="#b085f0"/><path d="M338 28V106" stroke="#6470f0" stroke-width="2"/><rect x="329" y="44" width="18" height="46" rx="3" fill="#6470f0"/><path d="M378 12V76" stroke="#6470f0" stroke-width="2"/><rect x="369" y="28" width="18" height="32" rx="3" fill="#6470f0"/></svg></div>
+<main><header class="top"><div class="brand"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 2v17M4.5 8h5v8h-5zM14.5 5h5v9h-5z"/></svg><div><h1 style="font-size:18px">ژورنال پلاس</h1><select id="acc" aria-label="انتخاب حساب" style="padding:0 8px;max-width:130px"></select></div></div><div class="acts"><button class="icon" id="theme" aria-label="تغییر تم روشن و تیره"></button><a class="icon" href="#limits" aria-label="تنظیمات"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg></a></div></header><div id="app"></div></main>
+<dialog id="dlg"><p>این مورد حذف شود؟</p><div class="tools"><button class="p" id="yes">بله، حذف شود</button><button id="no">انصراف</button></div></dialog><nav><div class="g" id="nav"></div></nav>
+<script>
+const KEY='tj1',$=s=>document.querySelector(s);
+const def={mistakes:['جابه‌جا کردن حد ضرر','ورود زودهنگام','خروج زودهنگام','حجم بیش از حد','ورود خارج از پلن'],sessions:['آسیا','لندن','نیویورک','همپوشانی لندن و نیویورک'],reviews:[],bkAt:0,accs:[{id:'main',name:'حساب اصلی',type:'واقعی'}],acc:'main',books:{},lists:null,unit:'%',tfs:['M5','M15','H1','H4','D1'],start:1000,opt:{fee:false,r:true,cash:true,flt:true,remind:true},defFee:'',cash:[],moods:['آرام','مطمئن','مضطرب','طمع','ترس','انتقام'],symbols:['XAUUSD','EURUSD','GBPUSD','BTCUSDT'],trades:[],str:[],stop:['دنبال جبران ضرر قبلی هستم','از جا ماندن می‌ترسم (FOMO)','خبر مهم اقتصادی نزدیک است','خسته یا عصبی‌ام'],ok:['هم‌جهت با روند تایم بالاتر','ورود در ناحیه مهم قیمتی','تأیید کندلی گرفته‌ام','ریسک به ریوارد حداقل ۱ به ۲'],tick:{},lim:{}};
+for(const p of 'dwm')def.lim[p]={loss:'',profit:'',lu:'%',pu:'%',lon:false,pon:false};
+let S=structuredClone(def),edit=null,msg='';
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
+function migrate(){S.lists??=[{id:'stop',title:'بازدارنده‌ها',type:'stop',items:S.stop},{id:'ok',title:'تأییدها',type:'ok',items:S.ok}]}
+migrate();
+const BK=['trades','cash','reviews','start','lim'];
+function use(id){S.books[S.acc]=Object.fromEntries(BK.map(k=>[k,S[k]]));const b=S.books[id]||{};for(const k of BK)S[k]=b[k]??structuredClone(def[k]);delete S.books[id];S.acc=id;edit=null}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alertBox='ذخیره نشد؛ از بخش «حدها» پشتیبان بگیر.'}};let alertBox='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>`<span class="n">${n<0?'-':''}$${Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2})}</span>`;
+const col=n=>n>0?'up':n<0?'down':'';
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const at=s=>new Date(s+'T12:00');
+const fa=s=>at(s).toLocaleDateString('fa-IR');
+const pm=d=>d.toLocaleDateString('en-US-u-ca-persian',{year:'numeric',month:'numeric'});
+const wk=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-(x.getDay()+1)%7);return iso(x)};
+const same={d:t=>t.date===iso(new Date()),w:t=>wk(at(t.date))===wk(new Date()),m:t=>pm(at(t.date))===pm(new Date())};
+const netP=t=>t.res==='open'?0:t.pnl-(S.opt.fee?(+t.fee||0)-(+t.swap||0):0);
+const rOf=t=>t.riskUsd>0?netP(t)/t.riskUsd:null,rTxt=v=>`<span class="n">${v>0?'+':''}${v.toFixed(2)}R</span>`;
+const F={range:'all',from:'',to:'',sym:'',str:'',q:''};
+function match(t){if(!S.opt.flt)return true;const d=new Date();d.setDate(d.getDate()-F.range+1);
+return (F.range==='all'||(F.range==='month'?same.m(t):F.range==='custom'?(!F.from||t.date>=F.from)&&(!F.to||t.date<=F.to):t.date>=iso(d)&&t.date<=iso(new Date())))&&(!F.sym||t.symbol===F.sym)&&(!F.str||t.strategy===F.str)&&(!F.q||[t.symbol,t.strategy,t.note,t.mood].join(' ').toLowerCase().includes(F.q.toLowerCase()))}
+const filtered=()=>S.opt.flt&&(F.range!=='all'||F.sym||F.str||F.q);
+function filterBar(q){if(!S.opt.flt)return '';const o=(k,a)=>`<select data-f="${k}" aria-label="فیلتر">${a.map(([v,l])=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`,uni=k=>[...new Set(S.trades.map(t=>t[k]).filter(Boolean))].map(x=>[x,x]);
+return `<details class="flt"${F.open?' open':''}><summary aria-label="فیلتر"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>فیلتر${filtered()?' •':''}</summary><div class="g wide"><form onsubmit="return false">${q?`<input class="full" type="search" data-f="q" placeholder="جستجو در نماد، استراتژی، یادداشت" value="${esc(F.q)}">`:''}${o('range',[['all','همه زمان‌ها'],['7','۷ روز اخیر'],['30','۳۰ روز اخیر'],['90','۹۰ روز اخیر'],['month','این ماه'],['custom','بازه دلخواه']])}${o('sym',[['','همه نمادها'],...uni('symbol')])}${o('str',[['','همه استراتژی‌ها'],...uni('strategy')])}${F.range==='custom'?`<label>از<input type="date" data-f="from" value="${F.from}"></label><label>تا<input type="date" data-f="to" value="${F.to}"></label>`:''}</form></div></details>`}
+addEventListener('toggle',e=>{if(e.target.classList?.contains('flt'))F.open=e.target.open},true);
+addEventListener('change',e=>{const k=e.target.dataset.f;if(k){F[k]=e.target.value;draw()}});
+const flows=()=>S.opt.cash?S.cash:[];
+function events(){return [...closed().filter(match).map(t=>({date:t.date,v:t.pnl})),...(filtered()?[]:flows().map(x=>({date:x.date,v:+x.amt,c:1})))].sort((a,b)=>a.date.localeCompare(b.date))}
+function rCard(c){if(!S.opt.r)return '';const r=c.filter(t=>t.riskUsd>0).map(t=>t.pnl/t.riskUsd),tot=r.reduce((a,b)=>a+b,0);let run=0,max=0;for(const t of c){run=t.pnl<0?run+1:0;max=Math.max(max,run)}
+return `<div class="g wide"><h2>آمار R</h2>${[['میانگین R (امید ریاضی)',r.length?rTxt(tot/r.length):'—'],['مجموع R',r.length?rTxt(tot):'—'],['بهترین معامله',r.length?rTxt(Math.max(...r)):'—'],['بدترین معامله',r.length?rTxt(Math.min(...r)):'—'],['طولانی‌ترین ضرر پشت‌سرهم',max]].map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`}
+const ALL=['M1','M3','M5','M15','M30','H1','H4','D1','W1','MN'],CY={lwc:'LWC کوچک',mwc:'MWC متوسط',hwc:'HWC بزرگ'},TREND=['صعودی','رنج','نزولی'],ET=['تریگر استاپ','بعد از کلوز کندل'];
+const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+const round=v=>String(Math.round(v*100)/100);
+const pl=(n,base=S.start)=>S.unit==='%'&&base>0?`<span class="n">${round(n/base*100)}%</span>`:money(n);
+const rShow=t=>!t.id||t.ru===S.unit?t.risk??'':S.unit==='$'?round(t.riskUsd):round(t.riskUsd/(t.base||+S.start||1)*100);
+const aShow=t=>t.pnl?round(S.unit==='%'?Math.abs(t.pnl)/(t.base||+S.start||1)*100:Math.abs(t.pnl)):'';
+const closed=()=>S.trades.filter(t=>t.res!=='open').map(t=>({...t,pnl:netP(t)})).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+const sum=a=>a.reduce((s,t)=>s+t.pnl,0);
+const bal=()=>+S.start+flows().reduce((a,x)=>a+ +x.amt,0)+sum(closed());
+const PN={d:'روزانه',w:'هفتگی',m:'ماهانه'};
+function limits(){return Object.keys(PN).map(p=>{const l=S.lim[p],list=closed().filter(same[p]),net=sum(list),base=bal()-net;
+const val=(v,u)=>u==='%'?base*v/100:+v;
+return {p,l,net,count:list.length,L:val(l.loss,l.lu),P:val(l.profit,l.pu)}})}
+function warnings(){return limits().flatMap(x=>[x.l.lon&&x.L>0&&-x.net>=x.L?`به حد ضرر ${PN[x.p]} رسیدی. امروز دیگر معامله نکن.`:null,x.l.pon&&x.P>0&&x.net>=x.P?`به حد سود ${PN[x.p]} رسیدی. سودت را حفظ کن.`:null]).filter(Boolean)}
+const warnHTML=()=>[...warnings(),alertBox].filter(Boolean).map(w=>`<div class="g alert" role="alert">${w}</div>`).join('');
+function bars(full){return limits().map(x=>{const one=(on,max,v,name,c)=>!on||!(max>0)?'':`<div class="row" style="border:0;padding:0"><small>${name}</small><small>${pl(v)} از ${pl(max)}</small></div><div class="bar"><i style="width:${Math.min(100,v/max*100)}%;background:var(${c})"></i></div>`;
+const b=one(x.l.lon,x.L,Math.max(0,-x.net),'حد ضرر','--down')+one(x.l.pon,x.P,Math.max(0,x.net),'حد سود','--up');
+const set=(k,uk,ok,name)=>{const u=x.l[uk],v=x.l[k],base=bal()-x.net;const shown=v===''||u===S.unit?v:round(S.unit==='%'?v/(base||1)*100:base*v/100);return `<label class="full">${name} (${S.unit==='%'?'درصد':'دلار'})<input type="number" min="0" step="any" data-l="${x.p}.${k}" value="${esc(shown)}"></label><label class="full pick"><input type="checkbox" data-l="${x.p}.${ok}" ${x.l[ok]?'checked':''}> ${name} روشن باشد</label>`};
+return `<div class="g"><h2>${PN[x.p]}</h2><p><b class="${col(x.net)}">${pl(x.net)}</b> <small>از ${x.count} معامله</small></p>${b||'<small>حدی روشن نیست.</small>'}${full?`<form onsubmit="return false">${set('loss','lu','lon','حد ضرر')}${set('profit','pu','pon','حد سود')}</form>`:''}</div>`}).join('')}
+function curve(){let e=filtered()?0:+S.start;const v=[e,...events().map(x=>e+=x.v)];if(v.length<2)return '<small>هنوز معامله‌ای برای نمودار نیست.</small>';
+const lo=Math.min(...v),r=Math.max(...v)-lo||1,pts=v.map((y,i)=>`${i/(v.length-1)*600},${150-(y-lo)/r*140}`).join(' ');
+return `<svg viewBox="0 0 600 160" width="100%" direction="ltr" role="img" aria-label="نمودار رشد حساب"><polygon points="0,160 ${pts} 600,160" fill="var(--acc)" opacity=".15"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/></svg>`}
+const opt=(arr,v)=>arr.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+const items=type=>S.lists.filter(l=>l.type===type).flatMap(l=>l.items.map(x=>l.id+x));
+const score=(keys=[])=>({ok:items('ok').filter(k=>keys.includes(k)).length,stop:items('stop').filter(k=>keys.includes(k)).length,total:items('ok').length});
+const verdict=keys=>{const c=score(keys);return c.stop?'<b class="down">وارد نشو</b>':`<small>${c.ok} از ${c.total} تأیید</small>`};
+const ckBox=t=>`<details class="full box"><summary><b>چک‌لیست</b> <span id="ckv">${verdict(t.ck)}</span></summary>${S.lists.map(l=>`<p><small>${esc(l.title)}</small></p>${l.items.map(x=>`<label class="row pick" style="justify-content:flex-start"><input type="checkbox" name="ck" value="${esc(l.id+x)}"${t.ck?.includes(l.id+x)?' checked':''}> ${esc(x)}</label>`).join('')}`).join('')}</details>`;
+addEventListener('change',e=>{if(e.target.name==='ck')$('#ckv').innerHTML=verdict([...document.querySelectorAll('#tf [name=ck]:checked')].map(x=>x.value))});
+const RF={be:'استاپ روی ورود',save:'سیو به اندازه ریسک'};
+const stepRow=x=>`<div class="step"><input name="tpR" type="number" step="any" min="0" placeholder="ریوارد (R)" aria-label="ریوارد" value="${esc(x.r)}"><input name="tpP" type="number" step="any" min="0" max="100" placeholder="درصد بسته‌شده" aria-label="درصد" value="${esc(x.p)}"><button type="button" class="trash" data-step="del" aria-label="حذف پله">${TRASH}</button></div>`;
+const extra=t=>`<div class="full box"><b>سیو سود پله‌ای</b><div id="steps">${(t.tps||[]).map(stepRow).join('')}</div><button type="button" data-step="add">+ پله تازه</button> <small>مثلاً ریوارد ۲، درصد ۳۰. اگر مبلغ سود خالی بماند، از روی پله‌ها حساب می‌شود.</small></div>
+<div class="full box"><label class="pick"><input type="checkbox" name="rfon"${t.rf?' checked':''}> <b>ریسک‌فری کردم</b></label><div class="opts">${Object.entries(RF).map(([k,v])=>`<label class="pick"><input type="radio" name="rf" value="${k}"${(t.rf||'be')===k?' checked':''}> ${v}</label>`).join('')}</div></div>`;
+addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;e.preventDefault();if(b.dataset.step==='add')$('#steps').insertAdjacentHTML('beforeend',stepRow({r:'',p:''}));else b.parentElement.remove()});
+function form(){const o=S.trades.find(x=>x.id===edit)||{date:iso(new Date()),side:'خرید',ru:'%',res:'open'},t={...o,risk:rShow(o)},f=(n,l,type='text',x='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(t[n])}" ${x}></label>`,sel=(n,l,a)=>`<label>${l}<select name="${n}">${opt(t[n]&&!a.includes(t[n])?[...a,t[n]]:a,t[n])}</select></label>`;
+return `<div class="g" style="margin-top:14px"><h2>${edit?'ویرایش معامله':'ثبت معامله'}</h2><form id="tf">
+${f('symbol','نماد','text','required list="syms" placeholder="XAUUSD"')}<datalist id="syms">${opt(S.symbols)}</datalist>${f('date','تاریخ','date','required')}${f('time','ساعت (اختیاری)','time')}${sel('session','سشن',['',...S.sessions])}<label>تایم‌فریم<select name="tf">${opt([...new Set(['',...S.tfs,t.tf||''])],t.tf||'')}</select></label><label>نوع ورود<select name="etype">${opt(['',...ET],t.etype)}</select></label>${sel('side','جهت',['خرید','فروش'])}${sel('strategy','استراتژی',['',...S.str.map(s=>s.name)])}
+${f('risk',S.unit==='%'?'ریسک (٪)':'ریسک ($)','number','step="any" min="0" required')}<label>نتیجه<select name="res">${[['open','باز'],['win','سود'],['loss','ضرر'],['be','سربه‌سر']].map(o=>`<option value="${o[0]}"${t.res===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label>
+<label>سود یا ضرر (${S.unit==='%'?'٪':'$'})<input name="amt" type="number" step="any" min="0" value="${aShow(o)}"></label>
+${S.opt.fee?`<label>کارمزد ($)<input name="fee" type="number" step="any" min="0" value="${esc(t.fee??S.defFee)}"></label><label>سواپ ($)<input name="swap" type="number" step="any" value="${esc(t.swap)}"></label>`:''}${f('entry','قیمت ورود (اختیاری)','number','step="any"')}${f('sl','حد ضرر (اختیاری)','number','step="any"')}${f('tp','حد سود (اختیاری)','number','step="any"')}${sel('mood','حس هنگام ورود',['',...S.moods])}${extra(t)}<a class="full" href="#limits">ویرایش لیست احساس‌ها و نمادها</a>
+<div class="full box"><b>روند نماد</b>${Object.entries(CY).map(([k,l])=>`<div class="seg"><small>${l}</small>${TREND.map(v=>`<label><input type="radio" name="${k}" value="${v}"${t[k]===v?' checked':''}><span>${v}</span></label>`).join('')}</div>`).join('')}</div>
+<details class="full box"><summary>عکس چارت در تایم‌فریم‌ها</summary><div class="cols">${[...new Set([...S.tfs,...Object.keys(t.charts||{})])].map(x=>`<label>${x}<input name="c_${x}" type="url" dir="ltr" placeholder="لینک" value="${esc(t.charts?.[x])}"></label>`).join('')}<label>لینک دیگر<input name="link" type="url" dir="ltr" placeholder="لینک" value="${esc(t.link)}"></label></div></details>
+<label class="full">یادداشت<textarea name="note" rows="2">${esc(t.note)}</textarea></label>
+<details class="full box"${t.score||t.after||t.mk?.length?' open':''}><summary>بررسی بعد از معامله</summary><p><small>اشتباهات</small></p>${S.mistakes.map(x=>`<label class="chip"><input type="checkbox" name="mk" value="${esc(x)}"${t.mk?.includes(x)?' checked':''}>${esc(x)}</label>`).join('')}<label>امتیاز اجرا (۱ تا ۵)<select name="score">${opt(['','1','2','3','4','5'],String(t.score||''))}</select></label><label>لینک چارت بعد از خروج<input name="after" type="url" dir="ltr" value="${esc(t.after)}"></label></details>${ckBox(t)}<div class="full"><button class="p">ذخیره معامله</button> ${edit?'<button type="button" data-a="cancel">انصراف</button>':''} <b class="down" role="alert">${msg}</b></div></form></div>`}
+function card(t){const base=t.base||S.start,n=netP(t),link=(u,l)=>/^https?:/i.test(u)?`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`:'',info=a=>a.filter(x=>x[1]).map(([l,v])=>`<div class="row"><small>${l}</small><span>${esc(v)}</span></div>`).join('');
+return `<div class="g"><div class="row" style="border:0;padding:0"><b>${esc(t.symbol)} <small>${esc(t.side)}${t.tf?' · '+esc(t.tf):''}</small></b><b class="${col(n)}">${t.res==='open'?'باز':pl(n,base)}</b></div><small>${fa(t.date)} · ریسک ${t.ru==='%'&&S.unit==='%'?round(t.risk)+'%':pl(t.riskUsd,base)}${S.opt.r&&t.res!=='open'&&rOf(t)!=null?' · '+rTxt(rOf(t)):''}</small>
+<details><summary><small>جزئیات معامله</small></summary>${info([['چک‌لیست',t.check],['ساعت',t.time],['سشن',t.session],['استراتژی',t.strategy],['نوع ورود',t.etype],...Object.entries(CY).map(([k,l])=>[l,t[k]]),['قیمت ورود',t.entry],['حد ضرر',t.sl],['حد سود',t.tp],['احساس',t.mood],['ریسک‌فری',RF[t.rf]],['سیو پله‌ای',(t.tps||[]).map(x=>`R${x.r}: ${x.p}٪`).join('، ')],['کارمزد ($)',S.opt.fee&&t.fee],['سواپ ($)',S.opt.fee&&t.swap],['امتیاز اجرا',t.score],['اشتباهات',(t.mk||[]).join('، ')],['یادداشت',t.note]])}${Object.entries(t.charts||{}).map(([k,u])=>link(u,'چارت '+k)).join('')}${link(t.link,'چارت')}${link(t.after,'بعد از خروج')}
+<div class="row" style="border:0"><button data-a="edit" data-i="${t.id}">ویرایش</button><button data-a="del" data-i="${t.id}">حذف</button></div></details></div>`}
+
+const COLS=[['date','تاریخ',/تاریخ|date|time|زمان/],['symbol','نماد',/نماد|symbol|pair|ارز|instrument/],['side','جهت',/جهت|side|type|direction|نوع/],['risk','ریسک',/^(ریسک|risk)$/],['ru','واحد ریسک',/واحد|unit/],['res','نتیجه',/نتیجه|result|outcome/],['pnl','سود و زیان ($)',/سود و زیان|p&l|pnl|profit|مبلغ|سود\/ضرر/],['strategy','استراتژی',/استراتژی|strategy|setup/],['entry','قیمت ورود',/ورود|entry|open price/],['sl','حد ضرر',/حد ?ضرر|^sl$|stop/],['tp','حد سود',/حد ?سود|^tp$|take/],['mood','احساس',/احساس|حس|mood|emotion/],['link','لینک چارت',/لینک|link|url|chart|چارت/],['tps','سیو پله‌ای',/پله|partial/],['rf','ریسک فری',/ریسک.?فری|risk.?free/],['fee','کارمزد',/کارمزد|commission|^fee/],['swap','سواپ',/سواپ|swap/],['time','ساعت',/ساعت/],['session','سشن',/سشن|session/],['mk','اشتباهات',/اشتباه|mistake/],['score','امتیاز اجرا',/امتیاز|score/],['after','تصویر بعد از خروج',/بعد از خروج|after/],['tf','تایم‌فریم',/تایم.?فریم|timeframe/],['etype','تریگر',/تریگر|trigger/],['lwc','LWC',/lwc/],['mwc','MWC',/mwc/],['hwc','HWC',/hwc/],['charts','چارت‌ها',/چارت‌ها|charts/],['note','یادداشت',/یادداشت|توضیح|note|comment/]];
+const RES={open:'باز',win:'سود',loss:'ضرر',be:'سربه‌سر'};
+const lib=()=>window.ExcelJS?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';x.onload=ok;x.onerror=()=>{x.remove();no(Error('کتابخانه اکسل بارگیری نشد؛ اینترنت را بررسی کن.'))};document.head.append(x)});
+const en=v=>String(v).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+const cell=v=>v==null?'':v instanceof Date?v:typeof v==='object'?cell(v.hyperlink||v.result||(v.richText&&v.richText.map(t=>t.text).join(''))||v.text):v;
+const num=v=>{let x=en(v).replace(/[$,٬%\s]/g,'').replace('−','-').replace('٫','.');if(/^\(.*\)$/.test(x))x='-'+x.slice(1,-1);if(x.endsWith('-'))x='-'+x.slice(0,-1);return x===''||isNaN(x)?null:+x};
+function toDate(v){if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v==='number'&&v>20000)return new Date((v-25569)*864e5).toISOString().slice(0,10);
+const m=en(v).match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(!m)return null;const[,y,mo,d]=m.map(Number);if(mo<1||mo>12||d<1||d>31)return null;
+if(y>1700)return iso(new Date(y,mo-1,d,12));
+const x=new Date(y+621,2,21,12);x.setDate(x.getDate()+(mo<7?(mo-1)*31:186+(mo-7)*30)+d-1);
+for(const k of [0,-1,1,-2,2]){const z=new Date(x);z.setDate(z.getDate()+k);const q=Object.fromEntries(new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(z).map(p=>[p.type,parseInt(p.value)]));if(q.year===y&&q.month===mo&&q.day===d)return iso(z)}return null}
+async function importXlsx(file){await lib();const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+const ws=wb.worksheets[0],map={};ws.getRow(1).eachCell((c,n)=>{const h=en(cell(c.value)).toLowerCase(),col=COLS.find(x=>!(x[0] in map)&&(h===x[1]||x[2].test(h)));if(col)map[col[0]]=n});
+if(!map.date||!map.symbol)throw Error('در سطر اول ستون «تاریخ» و «نماد» پیدا نشد.');
+const sig=t=>[t.date,t.symbol,t.side,t.pnl,t.entry,t.note].join('|'),have=new Set(S.trades.map(sig));let add=0,dup=0,bad=0,base=Date.now();
+ws.eachRow((row,i)=>{if(i===1)return;const raw=k=>map[k]?cell(row.getCell(map[k]).value):'',txt=k=>en(raw(k));
+const date=toDate(raw('date')),symbol=txt('symbol').toUpperCase();if(!date||!symbol){bad++;return}
+const r=txt('res').toLowerCase();let pnl=num(raw('pnl'));
+let res=/loss|lose|ضرر|باخت/.test(r)?'loss':/win|برد|^سود|tp/.test(r)?'win':/سربه|سر به|^be$|break/.test(r)?'be':/open|باز/.test(r)?'open':pnl==null?'open':pnl>0?'win':pnl<0?'loss':'be';
+const risk=Math.abs(num(raw('risk'))??0),ru=/%|درصد/.test(txt('ru')+txt('risk'))?'%':'$',riskUsd=ru==='$'?risk:bal()*risk/100;
+if(pnl==null&&res==='loss'&&riskUsd)pnl=riskUsd;
+if(pnl==null&&(res==='win'||res==='loss')){bad++;return}
+pnl=res==='win'?Math.abs(pnl):res==='loss'?-Math.abs(pnl):0;
+const t={id:base+i,date,symbol,side:/sell|short|فروش/i.test(txt('side'))?'فروش':'خرید',risk:String(risk),ru,riskUsd,res,pnl,strategy:txt('strategy'),entry:txt('entry'),sl:txt('sl'),tp:txt('tp'),mood:txt('mood'),link:String(raw('link')).trim(),note:String(raw('note')),tf:txt('tf').toUpperCase(),etype:txt('etype'),lwc:txt('lwc'),mwc:txt('mwc'),hwc:txt('hwc'),charts:Object.fromEntries(String(raw('charts')).split(/\s*;\s*/).map(x=>x.split('=')).filter(x=>x.length>1).map(([k,...v])=>[k.replace(/\W/g,''),v.join('=')])),time:raw('time') instanceof Date?raw('time').toISOString().slice(11,16):txt('time'),session:txt('session'),score:txt('score'),after:String(raw('after')).trim(),mk:String(raw('mk')).split(/[،,;]/).map(x=>x.trim()).filter(Boolean),fee:Math.abs(num(raw('fee'))??0)||'',swap:num(raw('swap'))??'',tps:[...txt('tps').matchAll(/([\d.]+)\s*R\s*:\s*([\d.]+)/gi)].map(x=>({r:x[1],p:x[2]})),rf:/ورود|entry|^be$/i.test(txt('rf'))?'be':/ریسک|سیو|save/i.test(txt('rf'))?'save':''};
+if(have.has(sig(t))){dup++;return}S.trades.push(t);add++});
+save();return `${add} معامله اضافه شد، ${dup} تکراری و ${bad} سطر ناقص رد شد.`}
+async function exportXlsx(){await lib();const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('ژورنال',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
+ws.columns=COLS.map(c=>({header:c[1],key:c[0],width:c[0]==='note'||c[0]==='link'?36:16}));ws.getRow(1).font={bold:true};
+for(const t of S.trades.filter(match).sort((a,b)=>a.date.localeCompare(b.date))){const n=v=>v===''||v==null?'':isNaN(v)?v:+v;ws.addRow({...t,charts:Object.entries(t.charts||{}).map(x=>x.join('=')).join('; '),mk:(t.mk||[]).join('، '),tps:(t.tps||[]).map(x=>x.r+'R:'+x.p+'%').join('; '),rf:RF[t.rf]||'',res:RES[t.res],risk:n(t.risk),entry:n(t.entry),sl:n(t.sl),tp:n(t.tp)})}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='trade-journal.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+const tools=()=>`<div class="tools"><button class="p" data-x="in">ورود از اکسل</button><button data-x="out">خروجی اکسل</button><input type="file" id="xl" accept=".xlsx" hidden><b role="status">${xmsg}</b></div>`;
+let xmsg='';
+addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x==='in')$('#xl').click();if(x==='out')try{await exportXlsx()}catch(err){xmsg=esc(err.message);draw()}});
+addEventListener('change',async e=>{if(e.target.id!=='xl'||!e.target.files[0])return;try{xmsg=await importXlsx(e.target.files[0])}catch(err){xmsg=esc(err.message||'فایل خوانده نشد.')}draw()});
+let by='strategy';
+const BY={strategy:'استراتژی',symbol:'نماد',mood:'احساس',check:'چک‌لیست',side:'جهت',rf:'ریسک‌فری',session:'سشن',mk:'اشتباه',score:'امتیاز اجرا'};
+function dash(){const c=closed().filter(match).sort((a,b)=>a.date.localeCompare(b.date)),w=c.filter(t=>t.pnl>0),gw=sum(w),gl=-sum(c.filter(t=>t.pnl<0)),now=new Date();now.setHours(12,0,0,0);
+const rate=c.length?Math.round(w.length/c.length*100):0,week=sum(closed().filter(same.w)),base=bal()-week;let e=+S.start,peak=e,dd=0;for(const x of events()){e+=x.v;if(x.c)peak+=x.v;peak=Math.max(peak,e);if(peak>0)dd=Math.max(dd,(peak-e)/peak*100)}
+const day=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return d},net=d=>{const a=c.filter(t=>t.date===iso(d));return a.length?sum(a):null};
+const seven=[-6,-5,-4,-3,-2,-1,0].map(day),vals=seven.map(d=>net(d)||0),max=Math.max(1,...vals.map(Math.abs));
+const m={};for(const t of c){const v=by==='rf'?RF[t.rf]:t[by];for(const k of [].concat(v?.length?v:'ثبت نشده'))(m[k]??=[]).push(t)}
+const rows=Object.entries(m).sort((x,y)=>sum(y[1])-sum(x[1])),top=Math.max(1,...rows.map(r=>Math.abs(sum(r[1]))));
+const on=limits().some(x=>x.l.lon&&x.L>0||x.l.pon&&x.P>0);
+return `${warnHTML()}${remind()}${tools()}
+${filterBar()}<div class="g wide hero"><h2>موجودی حساب</h2><b class="big">${money(bal())}</b>${S.opt.cash?'<a class="cashbtn" href="#cash">+ واریز / برداشت</a>':''}<p><b class="${col(week)}"><span class="n">${week>0?'+':''}${base>0?(week/base*100).toFixed(1):0}%</span></b> <small>این هفته</small></p>${curve()}</div>
+<div class="duo"><div class="g"><h2>نرخ برد</h2><div class="ring" style="--p:${rate}"><b>${c.length?rate+'٪':'—'}</b></div><small>${w.length} برد از ${c.length}</small></div>
+<div class="g"><h2>عملکرد</h2>${[['فاکتور سود',gl?(gw/gl).toFixed(2):'—'],['میانگین هر معامله',c.length?pl(sum(c)/c.length):'—'],['بیشترین افت',dd.toFixed(1)+'٪']].map(x=>`<p><small>${x[0]}</small><br><b>${x[1]}</b></p>`).join('')}</div></div>
+${rCard(c)}<div class="grid"><div class="g"><h2>سود و زیان ۷ روز اخیر</h2><div class="days">${seven.map((d,i)=>`<div title="$${vals[i].toFixed(2)}"><i style="height:${Math.max(3,Math.abs(vals[i])/max*90)}px;background:${vals[i]<0?'#f08c9c':'var(--sage)'}"></i>${d.toLocaleDateString('fa-IR',{weekday:'narrow'})}</div>`).join('')}</div></div>
+<div class="g"><h2>تحلیل عملکرد</h2><select data-by aria-label="دسته‌بندی">${Object.entries(BY).map(([k,v])=>`<option value="${k}"${k===by?' selected':''}>بر اساس ${v}</option>`).join('')}</select>${rows.map(([k,a])=>`<div class="row" style="border:0;padding-bottom:0"><span>${esc(k)}</span><b class="${col(sum(a))}">${pl(sum(a))}</b></div><div class="bar"><i style="width:${Math.abs(sum(a))/top*100}%;background:${sum(a)<0?'#f08c9c':'var(--sage)'}"></i></div>`).join('')||'<p><small>بعد از ثبت معامله پر می‌شود.</small></p>'}</div></div>
+${on?`<div class="grid">${bars()}</div>`:`<div class="g wide"><a href="#limits">حد سود و ضرر را تنظیم کن</a></div>`}`}
+addEventListener('change',e=>{if('by'in e.target.dataset){by=e.target.value;draw()}});
+let sedit=null;
+const SF=[['name', 'نام استراتژی'], ['tf', 'تایم\u200cفریم\u200cها'], ['market', 'بازار و نماد'], ['session', 'سشن معاملاتی'], ['rr', 'ریوارد هدف'], ['maxrisk', 'ریسک هر معامله']],SA=[['rules', 'شرایط ستاپ و ورود'], ['sl', 'محل حد ضرر'], ['exit', 'خروج و سیو سود پله\u200cای'], ['rf', 'قانون ریسک\u200cفری'], ['avoid', 'چه زمانی وارد نشوم'], ['notes', 'نکته\u200cها']];
+function strat(){const s=S.str[sedit]||{};return `<div class="g"><h2>${S.str[sedit]?'ویرایش استراتژی':'استراتژی تازه'}</h2><form data-add="str">${SF.map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(s[k])}"${k==='name'?' required':''}></label>`).join('')}${SA.map(([k,l])=>`<label class="full">${l}<textarea name="${k}" rows="2">${esc(s[k])}</textarea></label>`).join('')}<label class="full">لینک عکس نمونه ستاپ<input name="link" type="url" dir="ltr" value="${esc(s.link)}"></label><button class="p">ذخیره استراتژی</button></form></div><div class="grid">${S.str.map((x,i)=>{const a=closed().filter(t=>t.strategy===x.name);return `<div class="g"><h2>${esc(x.name)}</h2><p><small>${a.length} معامله، برد ${a.length?Math.round(a.filter(t=>t.pnl>0).length/a.length*100):0}٪</small> <b class="${col(sum(a))}">${pl(sum(a))}</b></p>${[...SF.slice(1),...SA].filter(([k])=>x[k]).map(([k,l])=>`<p style="white-space:pre-wrap"><small>${l}:</small> ${esc(x[k])}</p>`).join('')}${/^https?:/i.test(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">دیدن نمونه</a></p>`:''}<button data-es="${i}">ویرایش</button> <button data-a="rm" data-k="str" data-i="${i}">حذف</button></div>`}).join('')}</div>`}
+addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(b){sedit=+b.dataset.es;draw();scrollTo(0,0)}else if(e.target.closest('[data-k=str][data-sure]'))sedit=null});
+const chips=(k,title)=>`<div class="g"><h2>${title}</h2>${S[k].map((x,i)=>`<span class="chip">${esc(x)}<button data-a="rm" data-k="${k}" data-i="${i}" aria-label="حذف">×</button></span>`).join('')}<form data-add="${k}" style="margin-top:10px"><input name="v" required placeholder="مورد تازه"><button class="p">افزودن</button></form></div>`;
+const fix=a=>(a||[]).map(t=>({...t,id:+t.id,pnl:+t.pnl||0,riskUsd:+t.riskUsd||0,mk:[].concat(t.mk||[])}));
+function restore(text){try{const n=JSON.parse(text);if(!Array.isArray(n.trades))throw 0;S={...structuredClone(def),...n};S.opt={...def.opt,...n.opt};S.trades=fix(S.trades);const cash=a=>(a||[]).map(x=>({date:String(x.date).replace(/[^\d-]/g,''),amt:+x.amt||0}));S.cash=cash(S.cash);for(const b of Object.values(S.books)){b.trades=fix(b.trades);b.cash=cash(b.cash)}migrate();msg='بازیابی شد.'}catch(e){msg='فایل یا متن پشتیبان معتبر نیست.'}}
+const remind=()=>S.opt.remind&&S.trades.length&&Date.now()-S.bkAt>6048e5?'<div class="g wide"><a href="#limits">یک هفته است پشتیبان نگرفته‌ای. الان فایل پشتیبان را دانلود کن.</a></div>':'';
+addEventListener('click',e=>{const b=e.target.closest('[data-b]')?.dataset.b;if(b==='up')$('#bkf').click();if(b==='dl'){S.bkAt=Date.now();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='journal-plus-backup-'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove()}});
+addEventListener('change',async e=>{const x=e.target;if(x.id==='bkf'&&x.files[0]){restore(await x.files[0].text());save();draw()}if(x.id==='acc'){use(x.value);save();draw()}});
+let pending=null;
+addEventListener('click',e=>{const id=e.target.id;if(id!=='yes'&&id!=='no')return;$('#dlg').close();if(id==='yes'&&pending){pending.dataset.sure=1;pending.click()}pending=null});
+const trashify=()=>document.querySelectorAll('#app [data-a=del],#app [data-a=rm],#app [data-a=rmi],#app [data-a=rml],#app [data-a=rmacc]').forEach(b=>{b.innerHTML=TRASH;b.className='trash';b.setAttribute('aria-label','حذف')});
+let limOpen=false;addEventListener('toggle',e=>{if(e.target.classList?.contains('lim'))limOpen=e.target.open},true);
+const opened=new Set();
+function fold(p){if(!['limits','str','check','review'].includes(p))return;document.querySelectorAll('#app .g').forEach(g=>{if(g.closest('details'))return;const h=g.querySelector(':scope>h2');if(!h)return;
+const key=p+h.textContent,d=document.createElement('details'),m=document.createElement('summary');d.className=g.className;d.open=opened.has(key)||(sedit!==null&&h.textContent==='ویرایش استراتژی');m.append(h);d.append(m,...g.childNodes);d.addEventListener('toggle',()=>d.open?opened.add(key):opened.delete(key));g.replaceWith(d)})}
+const V={
+cash:['واریز و برداشت',()=>S.opt.cash?`<div class="tools"><a href="#home">بازگشت به داشبورد</a></div><div class="g wide"><h2>واریز و برداشت</h2><form data-add="cash"><label>نوع<select name="kind"><option value="1">واریز</option><option value="-1">برداشت</option></select></label><label>مبلغ ($)<input name="amt" type="number" min="0" step="any" required></label><label>تاریخ<input name="date" type="date" value="${iso(new Date())}" required></label><button class="p">ثبت</button></form>${S.cash.map((x,i)=>`<div class="row"><span>${x.amt<0?'برداشت':'واریز'} <small>${fa(x.date)}</small></span><b class="${col(x.amt)}">${money(+x.amt)}</b><button data-a="rm" data-k="cash" data-i="${i}">حذف</button></div>`).join('')}</div>`:'<div class="g">واریز و برداشت خاموش است. از <a href="#limits">تنظیمات</a> روشنش کن.</div>'],
+home:['داشبورد',dash],
+trades:['معاملات',()=>warnHTML()+`<div class="tools"><a href="#review">مرور هفتگی و ماهانه</a></div>`+tools()+filterBar(true)+`<div class="grid">${[...S.trades].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(card).join('')||'<div class="g">هنوز معامله‌ای نداری. اولین معامله را با دکمه + ثبت کن.</div>'}</div>`],
+new:['ثبت معامله',()=>warnHTML()+form()],
+limits:['تنظیمات',()=>`<h1>تنظیمات</h1>${warnHTML()}<details class="g wide lim"${limOpen?' open':''}><summary><b>حد سود و ضرر</b> <small>روزانه، هفتگی، ماهانه</small></summary><div class="grid">${bars(true)}</div></details><div class="g wide"><h2>حساب‌های معاملاتی</h2>${S.accs.map(x=>`<div class="row"><span>${esc(x.name)} <small>${esc(x.type)}</small></span>${x.id===S.acc?'<small>فعال</small>':`<button data-a="rmacc" data-k="${esc(x.id)}">حذف</button>`}</div>`).join('')}<form data-add="acc" style="margin-top:10px"><input name="v" required placeholder="نام حساب"><select name="type" aria-label="نوع حساب">${opt(['واقعی','دمو','پراپ'])}</select><input name="start" type="number" min="0" step="any" required placeholder="سرمایه اولیه ($)"><button class="p">ساخت حساب</button></form></div><div class="g wide"><h2>واحد محاسبه</h2><select data-unit aria-label="واحد محاسبه"><option value="%"${S.unit==='%'?' selected':''}>درصد</option><option value="$"${S.unit==='$'?' selected':''}>دلار</option></select></div><div class="g wide"><h2>تایم‌فریم‌های من</h2>${ALL.map(x=>`<label class="chip"><input type="checkbox" data-tf="${x}"${S.tfs.includes(x)?' checked':''}>${x}</label>`).join('')}</div><div class="g wide"><h2>امکانات</h2>${[['fee','محاسبه کارمزد و سواپ'],['r','آمار R'],['cash','واریز و برداشت'],['flt','فیلتر و جستجو'],['remind','یادآوری پشتیبان']].map(([k,l])=>`<label class="row pick">${l}<input type="checkbox" data-o="${k}"${S.opt[k]?' checked':''}></label>`).join('')}${S.opt.fee?`<label>کارمزد پیش‌فرض هر معامله ($)<input type="number" min="0" step="any" data-fee value="${esc(S.defFee)}"></label>`:''}</div><div class="grid">${chips('moods','احساس‌های هنگام ورود')}${chips('symbols','نمادها')}${chips('sessions','سشن‌ها')}${chips('mistakes','تگ اشتباهات')}</div><div class="g" style="margin-top:14px"><h2>حساب و پشتیبان</h2><label>سرمایه اولیه ($)<input type="number" min="0" step="any" data-start value="${esc(S.start)}"></label><p><small>اطلاعات فقط در مرورگر همین دستگاه می‌ماند. برای انتقال یا نگه‌داری، متن پشتیبان را کپی کن.</small></p><div class="tools"><button class="p" data-b="dl">دانلود فایل پشتیبان</button><button data-b="up">بازیابی از فایل</button><input type="file" id="bkf" accept=".json" hidden></div><textarea id="bk" rows="3" dir="ltr"></textarea><button data-a="exp">ساخت پشتیبان</button> <button data-a="imp">بازیابی از متن</button> <b>${msg}</b></div>`],
+str:['استراتژی',strat],
+check:['چک‌لیست',()=>{return `<p><small>اینجا لیست‌ها را ویرایش می‌کنی. تیک‌زدن هنگام ثبت هر معامله است.</small></p>
+<div class="grid">${S.lists.map(l=>`<div class="g"><h2>${esc(l.title)}</h2><small>${l.type==='stop'?'اگر یکی درست است، وارد نشو.':l.type==='ok'?'برای ورود، همه باید برقرار باشند.':l.items.length+' مورد'}</small>${l.items.map((x,i)=>`<div class="row"><span>${esc(x)}</span><button data-a="rmi" data-k="${esc(l.id)}" data-i="${i}" aria-label="حذف مورد">×</button></div>`).join('')}<form data-add="item" data-l="${esc(l.id)}" style="margin:10px 0"><input name="v" required placeholder="مورد تازه"><button>افزودن</button></form><button data-a="rml" data-k="${esc(l.id)}">حذف این چک‌لیست</button></div>`).join('')}</div>
+<div class="g wide"><h2>چک‌لیست تازه</h2><form data-add="list"><input name="v" required placeholder="نام چک‌لیست"><button class="p">ساختن</button></form></div>`}],
+review:['مرور دوره‌ای',()=>`<div class="tools"><a href="#trades">بازگشت به معاملات</a></div><div class="g wide"><h2>مرور تازه</h2><form data-add="review"><label>دوره<select name="kind"><option value="w">هفتگی</option><option value="m">ماهانه</option></select></label><label>تاریخی از آن دوره<input type="date" name="date" value="${iso(new Date())}" required></label>${[['lessons','درس‌ها'],['weak','نقاط ضعف'],['goal','هدف دوره بعد']].map(([n,l])=>`<label class="full">${l}<textarea name="${n}" rows="2"></textarea></label>`).join('')}<button class="p">ذخیره مرور</button></form></div><div class="grid">${S.reviews.map((r,i)=>{const d=at(r.date),a=closed().filter(t=>r.kind==='w'?wk(at(t.date))===wk(d):pm(at(t.date))===pm(d));return `<div class="g"><h2>${r.kind==='w'?'هفته '+fa(wk(d)):d.toLocaleDateString('fa-IR',{month:'long',year:'numeric'})}</h2><p><small>${a.length} معامله</small> <b class="${col(sum(a))}">${pl(sum(a))}</b></p>${[['lessons','درس‌ها'],['weak','ضعف'],['goal','هدف']].filter(([n])=>r[n]).map(([n,l])=>`<p style="white-space:pre-wrap"><small>${l}:</small> ${esc(r[n])}</p>`).join('')}<button data-a="rm" data-k="reviews" data-i="${i}">حذف</button></div>`}).join('')}</div>`]};
+let cur='home';const page=()=>V[cur]?cur:'home';
+function draw(){const p=page();$('#acc').innerHTML=S.accs.map(x=>`<option value="${esc(x.id)}"${x.id===S.acc?' selected':''}>${esc(x.name)}</option>`).join('');$('#app').innerHTML=V[p][1]();trashify();fold(p);const I={home:'M4 11l8-7 8 7v9h-5v-6h-6v6H4z',trades:'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0',str:'M5 21V4h12l-3 4 3 4H5',check:'M4 12l5 5L20 6',limits:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'};
+const link=k=>`<a href="#${k}" class="${k===p?'on':''}"><svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>${V[k][0]}</a>`;
+$('#nav').innerHTML=link('home')+link('trades')+'<a class="add" href="#new" data-new aria-label="معامله تازه">+</a>'+link('str')+link('check')}
+const go=h=>{cur=h;draw();scrollTo(0,0)};
+
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();msg='';xmsg='';edit=null;sedit=null;go(a.getAttribute('href').slice(1))});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));msg='';
+if(f.id==='tf'){const old=S.trades.find(x=>x.id===edit);d.ru=S.unit;const base=old?.base||bal(),riskUsd=old&&d.risk===rShow(old)?old.riskUsd:S.unit==='$'?+d.risk:base*d.risk/100;
+const F=new FormData(f),P=F.getAll('tpP'),tps=F.getAll('tpR').map((r,i)=>({r,p:P[i]})).filter(x=>x.r&&x.p);delete d.tpR;delete d.tpP;d.rf=d.rfon?d.rf:'';delete d.rfon;d.tps=tps;d.charts={};for(const k of Object.keys(d))if(k.startsWith('c_')){if(d[k])d.charts[k.slice(2)]=d[k];delete d[k]}let usd=null;d.mk=F.getAll('mk');d.ck=F.getAll('ck');
+if(tps.reduce((a,x)=>a+ +x.p,0)>100){f.querySelector('[role=alert]').textContent='جمع درصد پله‌ها از ۱۰۰ بیشتر است.';return}
+if(d.res==='win'&&d.amt===''&&tps.length)usd=(tps.reduce((a,x)=>a+riskUsd*x.r*x.p/100,0));
+if(d.res==='win'&&d.amt===''&&usd==null){msg='برای معامله سودده، مبلغ سود را وارد کن.';f.querySelector('[role=alert]').textContent=msg;return}
+const amt=d.amt===''?usd??riskUsd:old&&d.amt===aShow(old)?Math.abs(old.pnl):S.unit==='%'?base*d.amt/100:+d.amt,c=score(d.ck);
+const t={base,fee:old?.fee,swap:old?.swap,...d,symbol:d.symbol.trim().toUpperCase(),id:old?old.id:Date.now(),riskUsd,pnl:d.res==='win'?amt:d.res==='loss'?-amt:0,check:old&&!old.ck&&!d.ck.length?old.check:c.stop?'با مورد بازدارنده':!c.total?'ثبت نشده':c.ok===c.total?'تأیید کامل':'تأیید ناقص'};delete t.amt;
+if(old)S.trades[S.trades.indexOf(old)]=t;else{S.trades.push(t);}edit=null;save();go('trades');return}
+else if(f.dataset.add==='str'){const o=S.str[sedit];if(o){S.trades.forEach(t=>{if(t.strategy===o.name)t.strategy=d.name});S.str[sedit]=d}else S.str.push(d);sedit=null}
+else if(f.dataset.add==='cash')S.cash.push({date:d.date,amt:d.kind*d.amt});
+else if(f.dataset.add==='item')S.lists.find(l=>l.id===f.dataset.l).items.push(d.v);
+else if(f.dataset.add==='list')S.lists.push({id:'l'+Date.now(),title:d.v,type:'free',items:[]});
+else if(f.dataset.add==='review')S.reviews.unshift(d);
+else if(f.dataset.add==='acc'){const id='a'+Date.now();S.accs.push({id,name:d.v,type:d.type});use(id);S.start=+d.start||0}
+else if(f.dataset.add)S[f.dataset.add].push(d.v);
+save();draw()});
+addEventListener('change',e=>{const x=e.target,d=x.dataset;if(d.l){const[p,k]=d.l.split('.');S.lim[p][k]=x.type==='checkbox'?x.checked:x.value;if(k==='loss')S.lim[p].lu=S.unit;if(k==='profit')S.lim[p].pu=S.unit}else if(d.c)S.tick[d.c]=x.checked;else if('unit'in d)S.unit=x.value;else if(d.tf)S.tfs=ALL.filter(v=>v===d.tf?x.checked:S.tfs.includes(v));else if(d.o)S.opt[d.o]=x.checked;else if('fee'in d)S.defFee=x.value;else if('start'in d)S.start=+x.value||0;else return;save();draw()});
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i,k}=b.dataset;
+if(['del','rm','rmi','rml','rmacc'].includes(a)&&!b.dataset.sure){pending=b;$('#dlg').showModal();return}
+if(a==='del')S.trades=S.trades.filter(t=>t.id!=i);
+if(a==='rm')S[k].splice(i,1);
+if(a==='rmi')S.lists.find(l=>l.id===k).items.splice(i,1);
+if(a==='rml')S.lists=S.lists.filter(l=>l.id!==k);
+if(a==='rmacc'){S.accs=S.accs.filter(x=>x.id!==k);delete S.books[k]}
+if(a==='clear')S.tick={};
+if(a==='cancel'){edit=null;go('trades');return}
+if(a==='edit'){edit=+i;go('new');return}
+if(a==='exp'){const x=$('#bk');x.value=JSON.stringify(S);x.select();navigator.clipboard?.writeText(x.value).catch(()=>{});return}
+if(a==='imp')restore($('#bk').value);
+save();draw()});
+draw();
+const root=document.documentElement,SUN='<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 100-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.500 4a8.5 8.500 0 1010.500 10.500z"/></svg>';
+function theme(){const t=S.theme||(window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light');root.dataset.theme=t;$('#theme').innerHTML=t==='dark'?SUN:MOON}
+$('#theme').onclick=()=>{S.theme=root.dataset.theme==='dark'?'light':'dark';save();theme()};
+theme();
+</script></body></html>
